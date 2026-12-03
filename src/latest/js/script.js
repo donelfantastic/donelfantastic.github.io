@@ -56,7 +56,7 @@ const apikey = "AIzaSyBYo0Njuk7Jl7miT2cYPonwoKyKUPU9NUw";
 	//"AIzaSyDP4jj5m879TbJlaP4HFdshQg8oFkJnJME";
 const ids = ["#nK", "#dH", "#dM"];
 ids.forEach(ids => {
-			ycp(ids, { apikey: apikey, playlist: 6, autoplay: false, related: true });
+			ycp(ids, { apikey: apikey, playlist: 6, autoplay: true, related: true });
   });
 
 function ycp(selector, j) {
@@ -122,7 +122,7 @@ function ycp(selector, j) {
                         vidPlay.innerHTML = '<a href="#"></a>';
                         vidPlay.style.cssText = `background:url(${imgUrl}) no-repeat center/cover`;
                     } else {
-                        vidPlay.innerHTML = `<iframe src="//www.youtube.com/embed/${videoId}?rel=${j.related ? 1 : 0}&amp;autoplay=1" allowfullscreen="" frameborder="0" class="bingkay"></iframe>`;
+                        vidPlay.innerHTML = `<iframe src="//www.youtube.com/embed/${videoId}?rel=${j.related ? 1 : 0}&amp;autoplay=0" allowfullscreen="" frameborder="0" class="bingkay"></iframe>`;
                     }
                 }
 
@@ -155,7 +155,7 @@ function ycp(selector, j) {
                 vidPlay.addEventListener('click', e => {
                     e.preventDefault();
                     const active = container.querySelector('div.play.vid-active');
-                    vidPlay.innerHTML = `<iframe src="//www.youtube.com/embed/${active.dataset.vvv}?rel=${j.related ? 1 : 0}&amp;autoplay=1" allowfullscreen="" frameborder="0" class="bingkay"></iframe>`;
+                    vidPlay.innerHTML = `<iframe src="//www.youtube.com/embed/${active.dataset.vvv}?rel=${j.related ? 1 : 0}&amp;autoplay=0" allowfullscreen="" frameborder="0" class="bingkay"></iframe>`;
                 });
             });
     }
