@@ -56,7 +56,7 @@ const apikey = "AIzaSyBYo0Njuk7Jl7miT2cYPonwoKyKUPU9NUw";
 	//"AIzaSyDP4jj5m879TbJlaP4HFdshQg8oFkJnJME";
 const ids = ["#nK", "#dH", "#dM"];
 ids.forEach(ids => {
-			ycp(ids, { apikey: apikey, playlist: 6, autoplay: true, related: true });
+			ycp(ids, { apikey: apikey, playlist: 6, autoplay: false, related: true });
   });
 
 function ycp(selector, j) {
