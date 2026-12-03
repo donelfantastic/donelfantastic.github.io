@@ -52,7 +52,8 @@ close_btn.addEventListener("click", () => {
 * https://github.com/bachors/ycp.js
 * Updates will be posted to this site.
 ***************************************/
-const apikey = "AIzaSyDP4jj5m879TbJlaP4HFdshQg8oFkJnJME";
+const apikey = "AIzaSyBYo0Njuk7Jl7miT2cYPonwoKyKUPU9NUw";
+	//"AIzaSyDP4jj5m879TbJlaP4HFdshQg8oFkJnJME";
 const ids = ["#nK", "#dH", "#dM"];
 ids.forEach(ids => {
 			ycp(ids, { apikey: apikey, playlist: 6, autoplay: true, related: true });
