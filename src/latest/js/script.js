@@ -55,11 +55,11 @@ close_btn.addEventListener("click", () => {
 const apikey = atob("QUl6YVN5QllvME5qdWs3Smw3bWlUMmNZUG9ud29LeUtVUFU5TlV3");
 const ids = ["#nK", "#dH", "#dM"];
 ids.forEach(ids => {
-			ycp(ids, { apikey: apikey, playlist: 10, autoplay: true, related: true });
+			ycp(ids, { apikey: apikey, playlist: 10, autoplay: false, related: true });
   });
 
 function ycp(selector, j) {
-    const n = { playlist: 10, autoplay: false, related: false };
+    const n = { playlist: 10, autoplay: true, related: false };
     j.playlist = j.playlist ?? n.playlist;
     j.autoplay = j.autoplay ?? n.autoplay;
     j.related  = j.related  ?? n.related;
