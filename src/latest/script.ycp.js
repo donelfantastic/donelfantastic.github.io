@@ -52,7 +52,7 @@ function ycp(selector, j) {
                 let d = '<div class="luhur">';
                 d += `<div class="title">${h}</div>`;
                 d += '<span class="tombol vid-prev" title="Previous videos">Prev</span> ';
-                d += '<span class="tombol vid-next" title="Next videos">Next</span><span class="about" title="ycp.js"><a href="https://github.com/bachors/ycp.js" target="_BLANK">❤︎</a></span></div><div class="handap">';
+                d += '<span class="tombol vid-next" title="Next videos">Next</span><span class="about" title="ycp.js" style="display:none;"><a href="https://github.com/bachors/ycp.js" target="_BLANK">❤︎</a></span></div><div class="handap">';
                 c.items.forEach((item, i) => {
                     if (item.status.privacyStatus === 'public') {
                         const b = item.snippet.resourceId.videoId;
