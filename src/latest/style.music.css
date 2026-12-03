@@ -429,11 +429,12 @@ video {
   }
 }
 
-/* YMUSIC PLAYLIST CSS */
 .container-playlist {
   margin: 0;
   padding: 0;
   }
+
+/*
 #form-div2 {
 background-color:transparent;
 padding: 0px;
@@ -443,6 +444,8 @@ margin: 0px;
   margin: 0;
   padding: 0;
 }
+*/
+
 .container-fluid {
   margin: 0;
   padding: 0;
@@ -512,7 +515,7 @@ span {
     width: 100%;
   }
 }
-
+/*
 .embed-container {
   position: relative;
   padding-bottom: 56.25%;
@@ -557,6 +560,7 @@ span {
 .ytpl-playing2 p {
   display: block;
 }
+*/
 
 /* TABLE */
 table-area {
@@ -595,18 +599,6 @@ background: #1a1717 !important;
   display: none;
 }
 
-/*
-.video-popup {
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.9);
-  position: absolute;
-  z-index: 9999;
-  display: none;
-}
-*/
 .video-popup.show {
   display: flex;
 }
