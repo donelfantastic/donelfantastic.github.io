@@ -154,7 +154,7 @@ function ycp(selector, j) {
                 vidPlay.addEventListener('click', e => {
                     e.preventDefault();
                     const active = container.querySelector('div.play.vid-active');
-                    vidPlay.innerHTML = `<iframe src="//www.youtube.com/embed/${active.dataset.vvv}?rel=${j.related ? 1 : 0}&amp;autoplay=0" allowfullscreen="" frameborder="0" class="bingkay"></iframe>`;
+                    vidPlay.innerHTML = `<iframe src="//www.youtube.com/embed/${active.dataset.vvv}?rel=${j.related ? 1 : 0}&amp;autoplay=1" allowfullscreen="" frameborder="0" class="bingkay"></iframe>`;
                 });
             });
     }
