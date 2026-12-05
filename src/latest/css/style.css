@@ -22,7 +22,7 @@ body {
   color: rgb(243, 239, 239);
 }
 
-/*YT Video BG*/
+/*──YT Video BG ──*/
 .video-container {
   height: 100vh;
   width: 100%;
@@ -58,7 +58,7 @@ video {
   cursor: none;
 }
 
-/* NAVIGATION MENU CSS */
+/*── NAVIGATION MENU ──*/
 .toggle-nav {
   width: 48px;
   height: 48px;
@@ -272,7 +272,7 @@ video {
   }
 }
 
-/* SOCIAL PANEL CSS */
+/*── SOCIAL PANEL ──*/
 .social-panel-container {
   position: fixed;
   right: 0;
@@ -432,7 +432,7 @@ video {
   }
 }
 
-/* YMUSIC PLAYLIST CSS */
+/*── PAGE CONTENT SETUP ──*/
 .content-section {
   padding: 30px;
 }
@@ -522,7 +522,7 @@ span {
   }
 }
 
-/* SLIDE ABOUT US */
+/*── ABOUT CONTENT ──*/
 .page-container {
   margin: 0 auto;
   padding-top: 30px;
@@ -598,8 +598,6 @@ span {
   display: flex;
   gap: 8px;
   padding: 6px 12px;
-  /*border-radius: 20px;*/
-  /*background: rgba(0, 0, 0, 0.3);*/
   background: transparent;
   backdrop-filter: blur(4px);
   pointer-events: none;
@@ -659,13 +657,95 @@ span {
   pointer-events: none;
 }
 
-/***************************************
-* #### ycp.js v8.0 ####
-* Coded by Ican Bachors 2014.
-* https://github.com/bachors/ycp.js
-* Updates will be posted to this site.
-***************************************/
+/*── GALLERY CONTENT ──*/
+label[for] {
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  display: none;
+}
 
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox img {
+  max-width: 94%;
+  max-height: 94%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transform: scale(0.85);
+  transition: transform 0.3s ease-out;
+}
+
+input[type="checkbox"]:checked + .lightbox {
+  opacity: 1;
+  visibility: visible;
+}
+
+input[type="checkbox"]:checked + .lightbox img {
+  transform: scale(1);
+}
+
+input[type="checkbox"]:checked ~ .grid {
+  opacity: 0.125;
+}
+
+.grid {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  height: 100%;
+  overflow: auto;
+  z-index: 0;
+  text-align: center;
+  transition: opacity 0.5s;
+}
+
+.grid .grid-item {
+  display: block;
+  width: 25%;
+  padding-bottom: 15px;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.grid .grid-item:hover {
+  opacity: 1;
+}
+
+@media screen and (max-width: 1280px) {
+  .grid .grid-item {
+    width: 33.3333%;
+  }
+}
+@media screen and (max-width: 960px) {
+  .grid .grid-item {
+    width: 50%;
+  }
+}
+@media screen and (max-width: 480px) {
+  .grid .grid-item {
+    width: 100%;
+  }
+}
+
+.grid img {
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/*── MUSIC CONTENT ──*/
 .ycp {
   font-family: "Inter", "Roboto", "Helvetica", sans-serif;
   font-size: 13px;
