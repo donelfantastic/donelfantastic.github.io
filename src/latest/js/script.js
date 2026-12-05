@@ -3,15 +3,15 @@ let menuIcon = $(".toggle-nav");
 let nav = $(".nav");
 let navItem = $(".nav__item");
 
-$("video").prop('muted', true);
+$("video").prop("muted", true);
 
-  $(".bg-video-wrap").click( function (){
-    if( $("video").prop('muted') ) {
-          $("video").prop('muted', false);
-    } else {
-      $("video").prop('muted', true);
-    }
-  });
+$(".bg-video-wrap").click(function () {
+  if ($("video").prop("muted")) {
+    $("video").prop("muted", false);
+  } else {
+    $("video").prop("muted", true);
+  }
+});
 
 menuIcon.click(function () {
   $(this).toggleClass("toggle-nav--open");
@@ -106,7 +106,7 @@ function ycp(selector, j) {
   const els = selector.startsWith("#")
     ? [document.querySelector(selector)].filter(Boolean)
     : [...document.querySelectorAll(selector)];
- 
+
   els.forEach((el, i) => {
     if (!el) return;
 
@@ -502,3 +502,144 @@ function ycp(selector, j) {
     return div.innerHTML;
   }
 }
+
+// SLIDE MEDIA JS
+const frame = document.getElementById("frame");
+const track = document.getElementById("track");
+const dotsContainer = document.getElementById("dots");
+const slides = Array.from(track.children);
+const muteButtons = document.querySelectorAll(".mute-video");
+
+// Clean SVG icons for Muted and Unmuted states
+const mutedIconSVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 512 512"><path d="M32.78 5.62c-7.5-7.5-19.65-7.5-27.15 0s-7.5 19.66 0 27.15l107.98 107.99H57.6c-31.81 0-57.6 25.79-57.6 57.6v115.15c0 31.81 25.79 57.6 57.6 57.6h94.2c4.7 0 9.24 1.72 12.76 4.85L279.54 478.2c20.64 18.35 53.26 3.7 53.26-23.91v-94.33l146.42 146.42c7.5 7.5 19.66 7.5 27.15 0 7.5-7.5 7.5-19.66 0-27.15zm354.83 300.54 29.13 29.13c11.82-23.92 18.46-50.86 18.46-79.29 0-30.8-7.79-59.84-21.51-85.2-5.05-9.32-16.7-12.79-26.02-7.74-9.33 5.05-12.79 16.7-7.75 26.03 10.76 19.88 16.89 42.66 16.89 66.92-.01 17.68-3.26 34.58-9.2 50.15m57.52 57.52 27.99 27.99C497.76 352.33 512 305.81 512 256c0-56.99-18.64-109.68-50.16-152.23-6.31-8.52-18.34-10.31-26.86-4s-10.31 18.33-4 26.86c26.78 36.16 42.62 80.89 42.62 129.37 0 39.19-10.35 75.93-28.47 107.68M192.51 111.05 332.8 251.34V57.6c0-27.61-32.63-42.26-53.26-23.91z" style="fill:#ffffff"/></svg>
+
+`;
+
+const unmutedIconSVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 512 512"><path d="M332.8 57.66v396.69c0 27.61-32.63 42.26-53.26 23.91L164.55 376.02a19.16 19.16 0 0 0-12.76-4.85H57.6c-31.81 0-57.6-25.79-57.6-57.6V198.42c0-31.81 25.79-57.6 57.6-57.6h94.2c4.7 0 9.24-1.73 12.76-4.85L279.54 33.74c20.63-18.35 53.26-3.7 53.26 23.92m102.19 42.17c8.52-6.31 20.54-4.52 26.86 4C493.36 146.38 512 199.07 512 256.06s-18.64 109.68-50.16 152.23c-6.31 8.52-18.34 10.31-26.86 4s-10.31-18.33-4-26.86c26.78-36.16 42.62-80.89 42.62-129.37s-15.83-93.21-42.62-129.37c-6.31-8.53-4.52-20.55 4.01-26.86m-47.33 63.28c9.32-5.05 20.98-1.58 26.02 7.74 13.73 25.36 21.51 54.4 21.51 85.2s-7.79 59.84-21.51 85.2c-5.05 9.32-16.7 12.79-26.02 7.74-9.33-5.05-12.8-16.7-7.75-26.02 10.76-19.89 16.89-42.66 16.89-66.92s-6.12-47.04-16.89-66.92c-5.04-9.32-1.58-20.97 7.75-26.02" style="fill:#ffffff"/></svg>`;
+
+let currentIndex = 0;
+let isDragging = false;
+let startX = 0;
+let currentTranslate = 0;
+let prevTranslate = 0;
+let isMuted = true;
+
+// Auto-generate indicator dots matching total slides
+slides.forEach((_, index) => {
+  const dot = document.createElement("span");
+  dot.classList.add("dot");
+  if (index === 0) dot.classList.add("active");
+  dotsContainer.appendChild(dot);
+});
+
+const dots = Array.from(dotsContainer.children);
+
+function getPositionX(event) {
+  return event.type.includes("mouse") ? event.pageX : event.touches[0].clientX;
+}
+
+function touchStart(event) {
+  if (event.target.closest(".mute-video")) return;
+  isDragging = true;
+  startX = getPositionX(event);
+  track.style.transition = "none";
+}
+
+function touchMove(event) {
+  if (!isDragging) return;
+  const currentX = getPositionX(event);
+  const diff = currentX - startX;
+  const maxTranslate = 0; // Left boundary (Slide 1)
+  const minTranslate = -(slides.length - 1) * frame.offsetWidth;
+  currentTranslate = Math.max(
+    minTranslate,
+    Math.min(maxTranslate, prevTranslate + diff)
+  );
+  track.style.transform = `translateX(${currentTranslate}px)`;
+}
+
+function touchEnd() {
+  if (!isDragging) return;
+  isDragging = false;
+
+  const movedBy = currentTranslate - prevTranslate;
+  const swipeThreshold = frame.offsetWidth * 0.15;
+
+  if (movedBy < -swipeThreshold && currentIndex < slides.length - 1) {
+    currentIndex += 1;
+  } else if (movedBy > swipeThreshold && currentIndex > 0) {
+    currentIndex -= 1;
+  }
+
+  updateSlidePosition();
+}
+
+// Sync mute state and icons across all video slides
+function syncAllVideosMuteState() {
+  slides.forEach((slide) => {
+    const video = slide.querySelector("video");
+    const btn = slide.querySelector(".mute-video");
+    if (video) video.muted = isMuted;
+    if (btn) btn.innerHTML = isMuted ? mutedIconSVG : unmutedIconSVG;
+  });
+}
+
+function updateSlidePosition() {
+  dots.forEach((dot, idx) => {
+    dot.classList.toggle("active", idx === currentIndex);
+  });
+
+  slides.forEach((slide, idx) => {
+    const video = slide.querySelector("video");
+    if (video) {
+      if (idx === currentIndex) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+  });
+
+  const slideWidth = frame.offsetWidth;
+  prevTranslate = currentIndex * -slideWidth;
+  currentTranslate = prevTranslate;
+
+  track.style.transition = "transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1)";
+  track.style.transform = `translateX(${prevTranslate}px)`;
+}
+
+// Attach click listeners to every video's mute button
+muteButtons.forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    isMuted = !isMuted;
+    syncAllVideosMuteState();
+  });
+});
+
+// Touch Events (Mobile / Tablet)
+frame.addEventListener("touchstart", touchStart, { passive: true });
+frame.addEventListener("touchmove", touchMove, { passive: true });
+frame.addEventListener("touchend", touchEnd);
+
+// Mouse Events (Desktop drag)
+frame.addEventListener("mousedown", touchStart);
+frame.addEventListener("mousemove", touchMove);
+frame.addEventListener("mouseup", touchEnd);
+frame.addEventListener("mouseleave", () => {
+  if (isDragging) touchEnd();
+});
+
+// Recalculate slide alignment on resize
+window.addEventListener("resize", () => {
+  track.style.transition = "none";
+  const slideWidth = frame.offsetWidth;
+  prevTranslate = currentIndex * -slideWidth;
+  currentTranslate = prevTranslate;
+  track.style.transform = `translateX(${prevTranslate}px)`;
+});
+
+// Set initial muted icon state on page load
+syncAllVideosMuteState();
