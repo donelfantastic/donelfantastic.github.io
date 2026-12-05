@@ -1,3 +1,4 @@
+"use strict";
 //NAVIGATION MENU JS
 let menuIcon = $(".toggle-nav");
 let nav = $(".nav");
