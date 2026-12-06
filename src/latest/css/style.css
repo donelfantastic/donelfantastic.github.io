@@ -765,7 +765,6 @@ input[type="checkbox"]:checked ~ .grid {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;/**/
   align-items: flex-start;
   align-content: flex-start;
   height: 100%;
@@ -778,8 +777,7 @@ input[type="checkbox"]:checked ~ .grid {
 .grid .grid-item {
   display: block;
   width: 25%;
-  /*padding-bottom: 15px;*/
-  flex: 1 1 calc(50% - 8px);
+  padding: 0 8px 15px;*/
   box-sizing: border-box;
   opacity: 0.55;
   transition: opacity 0.2s;
@@ -788,6 +786,19 @@ input[type="checkbox"]:checked ~ .grid {
   opacity: 1;
 }
 
+.grid img {
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media screen and (max-width: 768px) {
+  .grid .grid-item {
+    width: 50%;
+  }
+}
+
+/*
 @media screen and (max-width: 1280px) {
   .grid .grid-item {
     width: 33.3333%;
@@ -803,12 +814,7 @@ input[type="checkbox"]:checked ~ .grid {
     width: 100%;
   }
 }
-
-.grid img {
-  max-width: 100%;
-  max-height: 100%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
+*/
 
 /*── MUSIC CONTENT ──*/
 .ycp {
