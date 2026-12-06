@@ -777,11 +777,10 @@ input[type="checkbox"]:checked ~ .grid {
   position: relative;
   flex: 1 1 100%;
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: flex-start;
-  align-content: flex-start;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  align-items: start;
   height: 100%;
   overflow: auto;
   z-index: 0;
@@ -792,12 +791,7 @@ input[type="checkbox"]:checked ~ .grid {
 
 .grid .grid-item {
   display: block;
-  flex: 0 0 25%;
-  width: 25%;
-  max-width: 25%;
-  flex: 0 0 calc(25% - 11.25px);
-  width: calc(25% - 11.25px);
-  max-width: calc(25% - 11.25px);
+  width: 100%;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -811,16 +805,15 @@ input[type="checkbox"]:checked ~ .grid {
 
 .grid img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   display: block;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 @media screen and (max-width: 768px) {
-  .grid .grid-item {
-    flex: 0 0 calc(50% - 7.5px);
-    width: calc(50% - 7.5px);
-    max-width: calc(50% - 7.5px);
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
