@@ -765,6 +765,7 @@ input[type="checkbox"]:checked ~ .grid {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
+  gap: 16px;/**/
   align-items: flex-start;
   align-content: flex-start;
   height: 100%;
@@ -777,7 +778,9 @@ input[type="checkbox"]:checked ~ .grid {
 .grid .grid-item {
   display: block;
   width: 25%;
-  padding-bottom: 15px;
+  /*padding-bottom: 15px;*/
+  flex: 1 1 calc(50% - 8px);
+  box-sizing: border-box;
   opacity: 0.55;
   transition: opacity 0.2s;
 }
