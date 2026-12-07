@@ -21,7 +21,7 @@ body {
   padding: 0;
   background: #1a1717;
   color: rgb(243, 239, 239);
-  height: 100vh;
+  min-height: 100vh;
 }
 
 /*── Video Background ──*/
