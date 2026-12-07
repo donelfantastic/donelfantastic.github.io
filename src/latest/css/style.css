@@ -305,7 +305,6 @@ video {
     align-items: flex-end;
     padding-top: 0;
     background: transparent;
-    height: 100vh;
     overflow-y: hidden;
   }
 
