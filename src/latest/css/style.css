@@ -137,7 +137,7 @@ video {
   padding-top: 90px;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.96);
-  overflow-y: auto;
+  overflow-y: hidden;
   z-index: 1000;
   pointer-events: none
   opacity: 0;
