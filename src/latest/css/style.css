@@ -504,7 +504,6 @@ video {
 .content-container {
   margin-inline: auto;
   width: min(100% - 48px, var(--container-max, 992px));
-  height: 100vh;
 }
 
 h3 {
