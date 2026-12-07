@@ -73,7 +73,7 @@ video {
 
 /*── NAVIGATION MENU ──*/
 .toggle-nav {
-  position: absolute;
+  position: fixed;
   width: 48px;
   height: 48px;
   background: #001f61;
