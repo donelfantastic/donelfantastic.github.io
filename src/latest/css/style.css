@@ -124,7 +124,7 @@ video {
 }
 
 .nav {
-  position: absolute;
+  position: fixed;
   inset: 0;
   display: flex;
   justify-content: flex-start;
