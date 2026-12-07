@@ -70,6 +70,7 @@ video {
 
 /*── NAVIGATION MENU ──*/
 .toggle-nav {
+  position: fixed;
   width: 48px;
   height: 48px;
   background: #001f61;
@@ -130,13 +131,13 @@ video {
   justify-content: flex-start;
   align-items: stretch;
   flex-direction: column;
-  width: 100vw;
+  width: 100%;
+  height: 100vh;
   height: 100dvh;
   padding-top: 90px;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.96);
-  height: 100vh;
-  overflow-y: hidden;
+  overflow-y: auto;
   z-index: 1000;
   pointer-events: none
   opacity: 0;
@@ -150,6 +151,7 @@ video {
   visibility: visible;
   z-index: 1000;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 .nav__item {
