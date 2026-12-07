@@ -16,9 +16,13 @@
   --thumb-w: 90px;
 }
 
-body {
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   background: #1a1717;
   color: rgb(243, 239, 239);
   min-height: 100vh;
@@ -124,7 +128,7 @@ video {
 }
 
 .nav {
-  position: absolute;
+  position: fixed;
   inset: 0;
   display: flex;
   justify-content: flex-start;
@@ -143,6 +147,13 @@ video {
   visibility: hidden;
   transition: 0.6s ease-in-out;
   transform: translateY(-100%);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.nav-open,
+body.nav-open {
+  overflow: hidden;
 }
 
 .nav--open {
