@@ -436,7 +436,8 @@ video {
 }
 
 .social-panel ul li a:hover {
-  box-shadow: 0 9px 12px -9px #001f61;
+  /*box-shadow: 0 9px 12px -9px #001f61;*/
+  box-shadow: 0 0 20px #001f61;
   background-color: #fff;
   color: #001f61;
 }
