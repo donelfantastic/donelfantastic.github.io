@@ -70,7 +70,7 @@ video {
 
 /*── NAVIGATION MENU ──*/
 .toggle-nav {
-  position: fixed;
+  position: absolute;
   width: 48px;
   height: 48px;
   background: #001f61;
@@ -125,7 +125,7 @@ video {
 }
 
 .nav {
-  position: fixed;
+  position: absolute;
   inset: 0;
   display: flex;
   justify-content: flex-start;
