@@ -1,8 +1,9 @@
 "use strict";
-//NAVIGATION MENU JS
+// NAVIGATION MENU JS
 let menuIcon = $(".toggle-nav");
 let nav = $(".nav");
 let navItem = $(".nav__item");
+let page = $("html, body");
 
 $("video").prop("muted", true);
 
@@ -22,8 +23,10 @@ menuIcon.click(function () {
 
     setTimeout(function () {
       nav.removeClass("nav--open");
+      page.removeClass("nav-open");
     }, 550);
   } else {
+    page.addClass("nav-open");
     nav.addClass("nav--open");
 
     setTimeout(function () {
