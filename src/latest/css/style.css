@@ -30,8 +30,8 @@ body {
 
 /*── Video Background ──*/
 .video-container {
-  height: 100vh;
   width: 100%;
+  height: 100vh;
 }
 
 .bg-video-wrap {
@@ -49,6 +49,12 @@ video {
   height: 100%;
   min-width: 100%;
   min-height: 100%;
+}
+
+.video-container,
+.bg-video-wrap {
+  height: 100vh;
+  height: 100dvh;
 }
 
 .hint {
@@ -515,7 +521,7 @@ body.nav-open {
 
 .content-container {
   margin-inline: auto;
-  width: min(100% - 48px, var(--container-max, 992px));
+  width: min(100% - 48px, 992px);
 }
 
 h3 {
@@ -579,6 +585,12 @@ span {
 @media (min-width: 769px) {
   .content-container {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-container {
+    width: calc(100% - 32px);
   }
 }
 
