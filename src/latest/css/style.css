@@ -50,13 +50,13 @@ video {
   min-width: 100%;
   min-height: 100%;
 }
-
+/*
 .video-container,
 .bg-video-wrap {
   height: 100vh;
   height: 100dvh;
 }
-
+*/
 .hint {
   font-family: "Roboto Condensed", sans-serif;
   color: rgba(255, 255, 255, 0.9);
