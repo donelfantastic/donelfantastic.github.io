@@ -783,7 +783,7 @@ input[type="checkbox"]:checked ~ .grid {
   opacity: 0.125;
 }
 
-.grid {
+.gallery-container .grid {
   position: relative;
   flex: 1 1 100%;
   width: 100%;
@@ -799,7 +799,7 @@ input[type="checkbox"]:checked ~ .grid {
   box-sizing: border-box;
 }
 
-.grid .grid-item {
+.gallery-container .grid .grid-item {
   display: block;
   width: 100%;
   margin: 0;
@@ -809,11 +809,11 @@ input[type="checkbox"]:checked ~ .grid {
   transition: opacity 0.2s;
 }
 
-.grid .grid-item:hover {
+.gallery-container .grid .grid-item:hover {
   opacity: 1;
 }
 
-.grid img {
+.gallery-container .grid img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -822,7 +822,7 @@ input[type="checkbox"]:checked ~ .grid {
 }
 
 @media screen and (max-width: 768px) {
-  .grid {
+  .gallery-container .grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
