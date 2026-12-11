@@ -38,7 +38,7 @@ html {
 }
 
 body {
-  background: #1a1717;
+  background: var(--bg-base);
   color: rgb(243, 239, 239);
   min-height: 100vh;
 }
@@ -549,13 +549,17 @@ p {
   cursor: none;
 }
 
-span {
+h3 span {
   color: rgb(243, 8, 118);
 }
 
-.freedom p {
+.freedom {
   margin: 0;
   padding: 0;
+  padding-top: 30px;
+}
+
+.freedom p {
   padding-top: 15px;
 }
 
@@ -616,7 +620,7 @@ span {
   width: min(1080px, 100%, calc(95dvh * 0.8));
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-color: #000;
+  background-color: var(--bg-base);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
   cursor: grab;
   user-select: none;
