@@ -24,55 +24,226 @@
   <p class="hint">DONELFANTASTIC</p>
   <nav class="nav">
     <a href="/" class="nav__item">
-      <img src="/assets/photo/donel_1.png" class="nav__image" loading="lazy"
-     decoding="async">
+      <img src="/assets/photo/donel_1.png" class="nav__image" loading="lazy" decoding="async">
 
       <span class="nav__title" data-title="home">Home</span>
       <span class="nav__subtitle">Home</span>
     </a>
     <a href="/gallery/" class="nav__item">
-      <img src="/assets/photo/onstage_1.jpg" class="nav__image" loading="lazy"
-     decoding="async">
+      <img src="/assets/photo/onstage_1.jpg" class="nav__image" loading="lazy" decoding="async">
       <span class="nav__title" data-title="gallery">Gallery</span>
       <span class="nav__subtitle">Gallery</span>
     </a>
     <a href="/music/" class="nav__item">
-      <img src="/assets/photo/donel_3.png" class="nav__image" loading="lazy"
-     decoding="async">
+      <img src="/assets/photo/donel_3.png" class="nav__image" loading="lazy" decoding="async">
       <span class="nav__title" data-title="music">Music</span>
       <span class="nav__subtitle">Music</span>
     </a>
     <a href="/entertainment/" class="nav__item">
-      <img src="/assets/photo/onstage.png" class="nav__image" loading="lazy"
-     decoding="async">
+      <img src="/assets/photo/onstage.png" class="nav__image" loading="lazy" decoding="async">
       <span class="nav__title" data-title="entertainment">Entertainment</span>
       <span class="nav__subtitle">Entertainment</span>
     </a>
     <a href="/about/" class="nav__item">
-      <img src="/assets/photo/onstage_2.jpg" class="nav__image" loading="lazy"
-     decoding="async">
+      <img src="/assets/photo/onstage_2.jpg" class="nav__image" loading="lazy" decoding="async">
       <span class="nav__title" data-title="about">About</span>
       <span class="nav__subtitle">About</span>
     </a>
     <a href="/disclaimer/" class="nav__item">
-      <img src="/assets/photo/donel_2.png" class="nav__image" loading="lazy"
-     decoding="async">
+      <img src="/assets/photo/donel_2.png" class="nav__image" loading="lazy" decoding="async">
       <span class="nav__title" data-title="disclaimer">Disclaimer</span>
       <span class="nav__subtitle">Disclaimer</span>
     </a>
   </nav>
-  </div>
-<section class="content-section">
-  <div class="content-container">
-    <h1 class="df_title">MUSIC</h1>
+
+  <section class="content-section">
+    <div class="content-container">
+      <h1 class="df_title">Entertainment</h1>
     </div>
-    <!-- ADD PAGE CONTENT -->
+    <div class="freedom">
+      <a class="skip-link" href="#results">Skip to results</a>
+
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar__inner">
+          <div class="nav-toggle-wrap">
+            <button id="nav-toggle" class="btn--main btn--toggle" type="button" aria-label="Open dashboard menu" aria-expanded="false" aria-controls="sidebar" title="Menu & Filters">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="search">
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input id="search" type="search" placeholder="Search channels…   (press /)" autocomplete="off" spellcheck="false" aria-label="Search channels" />
+            <kbd class="search__kbd">/</kbd>
+          </div>
+        </div>
+      </header>
+
+      <!-- Slide-out Dashboard Sidebar & Backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation & Filters">
+        <div class="sidebar__head">
+          <div class="brand">
+
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="currentColor" />
+              <path d="M9 12h14v10H9z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M12 8l4 4 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <div>
+              <span class="brand__name">DonelfantasticTV</span>
+              <span class="brand__meta" id="brand-meta">loading…</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sidebar__body">
+          <div class="filters__group">
+            <div class="filters__group-head">
+
+              <span class="filters__section-label">Stream Options</span>
+              <span class="nav-badge" id="filter-count" hidden>0</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="filter-playable" checked />
+              <span></span>
+              Has a stream
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="filter-online" />
+              <span></span>
+              Working streams only
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="filter-hd" />
+              <span></span>
+              HD and above
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="filter-favorites" />
+              <span></span>
+              Favourites
+            </label>
+          </div>
+
+          <div class="filters__group">
+            <div class="filters__section-label">Channel Filters</div>
+            <label class="field">
+              <span class="field__label">Country</span>
+              <select id="filter-country">
+                <option value="">All countries</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Category</span>
+              <select id="filter-category">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Language</span>
+              <select id="filter-language">
+                <option value="">All languages</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Sort by</span>
+              <select id="sort">
+                <option value="relevance">Relevance</option>
+                <option value="score">Health score</option>
+                <option value="name">Name (A–Z)</option>
+                <option value="quality">Quality</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="filters-reset" class="btn--main btn--ghost btn--block">Reset filters</button>
+
+          <div class="filters__stats" id="stats"></div>
+        </div>
+      </aside>
+
+      <!-- Main Channel Grid -->
+      <main class="layout">
+        <section class="content">
+          <div class="content__head">
+            <p id="result-count" class="muted" role="status" aria-live="polite">Loading channels…</p>
+            <div class="chips" id="active-chips"></div>
+          </div>
+
+          <div id="results" class="view__grid" tabindex="-1"></div>
+
+          <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+          <p id="empty" class="empty" hidden>
+            No channels match those filters.<br /><button class="btn--main btn--ghost" id="empty-reset">Clear filters</button>
+          </p>
+        </section>
+      </main>
+
+      <!-- Slide-out Video Player -->
+      <div class="player" id="player" hidden aria-modal="true" role="dialog" aria-labelledby="player-title">
+        <div class="player__backdrop" data-close></div>
+        <div class="player__panel">
+          <header class="player__head">
+            <img id="player-logo" class="player__logo" alt="" />
+            <div class="player__titles">
+              <h2 id="player-title">Channel</h2>
+              <p id="player-sub" class="muted"></p>
+            </div>
+            <button class="btn--main btn--icon" id="player-fav" title="Add to favourites" aria-label="Add to favourites">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 20-7-6.5a4.2 4.2 0 1 1 7-4.6 4.2 4.2 0 1 1 7 4.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button class="btn--main btn--icon" data-close title="Close" aria-label="Close player">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </header>
+
+          <div class="player__video">
+            <video id="video" controls playsinline preload="none"></video>
+            <div class="player__overlay" id="player-status" hidden></div>
+          </div>
+
+          <div class="player__body">
+            <div class="player__streams" id="player-streams"></div>
+            <div class="player__epg" id="player-epg"></div>
+            <details class="player__meta">
+              <summary>Technical details</summary>
+              <dl id="player-meta"></dl>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>
+          <strong>DonelfantasticTV</strong> aggregates publicly listed streams. It hosts no video, and
+          provides no access to paid services. Report a problem via the repository's issue tracker.
+        </p>
+        <p class="muted" id="footer-meta"></p>
+      </footer>
+
+    </div>
   </section>
   <!-- SOCIAL PANEL HTML -->
   <div class="social-panel-container">
     <div class="social-panel">
-      <p>Donelfantastic<i class="fa fa-copyright"></i>2023 -
-        <a target="_blank" href="https://donelfantastic.github.io">2029</a>
+      <p>Donelfantastic<i class="fa-regular fa-copyright"></i>2023 -
+        <a target="_blank" href="https://donelfantastic.github.io">2029.<br>All rights reserved.<br></a>
       </p>
       <button class="close-btn"><i class="fas fa-times"></i></button>
       <h4>follow us on</h4>
@@ -111,4 +282,5 @@
   <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
   <script src="/src/latest/js/script.js"></script>
 </body>
+
 </html>
