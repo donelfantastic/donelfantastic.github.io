@@ -530,7 +530,7 @@ body.nav-open {
 
 .content-container {
   margin-inline: auto;
-  width: min(100% - 48px, var(--container-max, 992px));
+  width: min(100% - 48px, 992px);
 }
 
 h3 {
@@ -556,7 +556,7 @@ h3 span {
 .freedom {
   margin: 0;
   padding: 0;
-  padding-top: 30px;
+  /*padding-top: 30px;*/
 }
 
 .freedom p {
