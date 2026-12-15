@@ -307,7 +307,7 @@
                 width: "100%",
                 videoId: videoId,
                 playerVars: {
-                  autoplay: 1,
+                  autoplay: 0,
                   rel: j.related ? 1 : 0
                 },
                 events: {
